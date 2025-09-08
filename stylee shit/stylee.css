@@ -1,4 +1,11 @@
 @import "tailwindcss";
 *{
     font-family: "Inter", sans-serif;
+    
+}
+.primary-color{
+    background-color: #15803D;
+}
+.bg-color{
+    background-color: #CFF0DC;
 }

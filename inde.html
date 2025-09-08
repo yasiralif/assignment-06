@@ -1,25 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Assignment-06</title>
     <!-- css link  -->
-     <link rel="stylesheet" href="./stylee shit/stylee.css">
-     <!-- desi ui and tailwind cdn -->
-      <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./stylee shit/stylee.css" />
+    <!-- desi ui and tailwind cdn -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
     <!-- font awsome link -->
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
 
-     <!-- google fonts link -->
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <!-- google fonts link -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F0FDF4]">
+    <!-- this is navbar sention -->
+    <header class="primary-color">
+      <div class="navbar primary-color shadow-sm">
+        <div class="navbar-start">
+          <div class="dropdown">
+            <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h8m-8 6h16"
+                />
+              </svg>
+            </div>
+            <ul
+              tabindex="0"
+              class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+            >
+              <a href="">About</a>
+              <a href="">Gellary</a>
+              <a href="">Plant tree</a>
+            </ul>
+          </div>
+          <a class="px-5 text-white text-xl">Green Earth</a>
+        </div>
+        <div class="navbar-center hidden text-white gap-4 lg:flex">
+          <a href="">About</a>
+          <a href="">Gellary</a>
+          <a href="">Plant tree</a>
+        </div>
+        <div class="navbar-end">
+          <a class="btn bg-[#FACC15] text-green-600">Plant a tree</a>
+        </div>
+      </div>
+    </header>
 
-</head>
-<body>
-    
-</body>
+    <!--  Banner section -->
+    <section class="banner bg-color">
+      <div class="flex items-center justify-center">
+        <div>
+          <img src="./assets/hero-leaf1.png" alt="" srcset="" />
+        </div>
+        <div class="flex flex-col justify-center gap-y-3 ">
+          <h2 class="  text-4xl font-bold">Plant a Tree, Grow a Future</h2>
+          <p class="  text-[#1F2937]">
+            Join our mission to plant 1 million trees and make the Earth greener
+            for future generations.
+          </p>
+           
+          <button class=" "><a class="btn bg-[#FACC15] text-green-600 rounded-xl">Plant a tree</a></button>
+          
+         
+          
+        </div>
+         
+        <div><img src="./assets/hero-leaf2.png" alt="" srcset="" /></div>
+      </div>
+    </section>
+
+
+<div>
+  <h2 class="text-center font-semibold text-2xl my-4">Choose Your Trees</h2></div>
+
+  <!-- this is acart sectiom -->
+    <section class=" grid grid-cols-5 gap-4 mt-5" >
+
+      <!-- this is catagory section -->
+      <div class="catagory bg-[#F0FDF4]" >
+        <h2 class="font-bold text-2xl">Categories</h2>
+        
+        <button class="w-full text-left px-4 py-2 mt-2 text-xl mx-1 bg-green-600 text-white rounded-lg">
+All Trees
+</button>
+ 
+
+        <div id="category-list">
+          
+          
+
+        </div>
+      
+
+       
+       
+     
+
+
+      </div>
+
+      <!-- this is card card section -->
+      <div class="card grid grid-cols-3 col-span-3 gap-2   " id="card">
+        
+      </div>
+
+
+      
+      
+
+      </div>
+
+
+      <!-- this is add to cart section -->
+       <div class="cart max-w-sm w-full bg-white rounded-2xl shadow-lg p-6 space-y-6" id="cart">
+         <h2 class="text-2xl font-bold text-gray-800">Your Cart</h2>
+         <!-- this is for dynamic add to cart view section -->
+          <div id="add-to-cart-container">
+          
+   
+          </div>
+       
+     
+   <div class="flex justify-between items-center pt-4">
+            <p class="text-lg font-medium text-gray-600">Total:</p>
+            <p class="text-xl font-bold text-gray-800" >৳ <span id="your-total">0</span></p>
+        </div>
+
+       </div>
+      
+    </section>
+
+    <!-- this is About the Campaign  -->
+     <section class="my-7  w-[1090px] h-[630px] mx-auto">
+      <h1 class="text-4xl font-semibold text-center my-6">About the Campaign</h1>
+      <div class="flex   justify-around items-center m-auto ">
+        <div class=" "><img src="./assets/about.png" class=" rounded-2xl" alt="">
+          
+        </div>
+        <div class="about-container  text-[#1F2937] w-[530px]">
+          <p class="text-xl">Green Earth is a global tree plantation initiative dedicated to fighting climate change. Since our start, we’ve planted over 500,000 trees worldwide. By joining our campaign, you help restore forests, create habitats for wildlife, and combat global warming.</p>
+          <ul class="list-disc mt-4 text-lg ml-8">
+            <li>Restoration of natural habitats</li>
+            <li>Improvement of air quality</li>
+            <li>Support for local communities</li>
+          </ul>
+
+        </div>
+      </div>
+     </section>
+    <!-- this is js link -->
+    <script src="./js shit/index.js"></script>
+  </body>
 </html>
