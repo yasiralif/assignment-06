@@ -12,7 +12,7 @@ const dsiplayCatagory = (lesson) => {
     const catagoryDiv = document.createElement("div");
     // catagoryDiv.innerText=lessons.category_name;
     catagoryDiv.innerHTML = `  
-               <button onclick="idCall(${lessons.id})"  id="" class="w-full text-left px-4 py-2 mt-2 text-xl mx-1 text-gray-700 focus:bg-green-600 focus:text-white rounded-lg">
+               <button onclick="idCall(${lessons.id})"  id="" class="catagory-btn w-full text-left px-4 py-2 mt-2 text-xl mx-1 text-gray-700 focus:bg-green-600 focus:text-white rounded-lg">
 ${lessons.category_name}
 </button>
 `;
@@ -65,8 +65,8 @@ const treesDisplay = (alif) => {
           <!-- button -->
           <button
             class="mt-5 w-full rounded-2xl bg-green-600 text-white font-semibold cursor-pointer py-3 shadow-sm hover:bg-green-700 focus:ring-green-500"  onclick='cartCall(${JSON.stringify(
-              aliff
-            )})'
+      aliff
+    )})'
           >
             Add to Cart
           </button>
@@ -96,9 +96,8 @@ const lif = (d) => {
         >
           <!-- image  -->
           <div class="w-full h-48 sm:h-56 bg-gray-200 rounded-2xl mb-5">
-             <img src="${
-               aaa.image
-             }" class='w-full h-48 sm:h-56 rounded-2xl ' alt="" srcset="">
+             <img src="${aaa.image
+      }" class='w-full h-48 sm:h-56 rounded-2xl ' alt="" srcset="">
           
           </div>
 
@@ -123,8 +122,8 @@ const lif = (d) => {
           <!-- button -->
           <button
             class="mt-5 w-full rounded-2xl bg-green-600 text-white font-semibold cursor-pointer py-3 shadow-sm hover:bg-green-700 focus:ring-green-500"  onclick='cartCall(${JSON.stringify(
-              aaa
-            )})'
+        aaa
+      )})'
           >
             Add to Cart
           </button>
@@ -169,3 +168,20 @@ const cartCall = (data) => {
     neDiv.remove();
   });
 };
+
+
+//
+
+const buttons = document.querySelectorAll(".catagory-btn");
+  buttons.forEach(b => {
+        b.classList.remove("bg-green-600", "text-white");
+        b.classList.add("bg-white", "text-green-600", "border");
+      });
+
+buttons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    btn.classList.remove("bg-white", "text-green-600", "border");
+    btn.classList.add("bg-green-600", "text-white");
+  });
+});
+
