@@ -64,7 +64,9 @@ const treesDisplay = (alif) => {
 
           <!-- button -->
           <button
-            class="mt-5 w-full rounded-2xl bg-green-600 text-white font-semibold cursor-pointer py-3 shadow-sm hover:bg-green-700 focus:ring-green-500" 
+            class="mt-5 w-full rounded-2xl bg-green-600 text-white font-semibold cursor-pointer py-3 shadow-sm hover:bg-green-700 focus:ring-green-500"  onclick='cartCall(${JSON.stringify(
+              aliff
+            )})'
           >
             Add to Cart
           </button>
