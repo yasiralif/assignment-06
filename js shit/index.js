@@ -1,4 +1,19 @@
+
+// aita diye ami spinar load korbo
+const mngSpiner = (status) => {
+  const spinner = document.getElementById('spiner');
+  const card = document.getElementById('card');
+  if (status==true) {
+    spinner.classList.remove("hidden");
+    card.classList.add("hidden");
+  } else {
+    spinner.classList.add("hidden");
+    card.classList.remove("hidden");
+  }
+};
+
 const catgory = () => {
+  
   fetch("https://openapi.programming-hero.com/api/categories")
     .then((response) => response.json())
     .then((data) => dsiplayCatagory(data.categories));
@@ -21,15 +36,19 @@ ${lessons.category_name}
   }
 };
 catgory();
-
+// ai khan theke tree data load hoi 
 const tree = () => {
+  mngSpiner(true);
   fetch("https://openapi.programming-hero.com/api/plants")
     .then((res) => res.json())
-    .then((tresData) => treesDisplay(tresData.plants));
+    .then((tresData) => {
+      mngSpiner(false);
+      treesDisplay(tresData.plants)});
 };
 
 // aita diye all tress section ta dekha jai
 const treesDisplay = (alif) => {
+  
   const cardContainer = document.getElementById("card");
   cardContainer.innerHTML = "";
   for (const aliff of alif) {
@@ -84,9 +103,13 @@ tree();
 
 // this is all sectio show card
 const idCall = (id) => {
+  mngSpiner(true);
   fetch(`https://openapi.programming-hero.com/api/category/${id}`)
     .then((res) => res.json())
-    .then((data) => lif(data.plants));
+    .then((data) => {
+      mngSpiner(false);
+      lif(data.plants)
+    });
 };
 // aita diye card gula dekha jai add to cart ya
 const lif = (d) => {
@@ -188,18 +211,6 @@ const loadNameModle = (id) => {
     .then((data) => loadNameDisplay(data.plants));
 };
 
-// {
-//   "status": true,
-//   "message": "successfully fetched plant data",
-//   "plants": {
-//     "id": 1,
-//     "image": "https://i.ibb.co.com/cSQdg7tf/mango-min.jpg",
-//     "name": "Mango Tree",
-//     "description": "A fast-growing tropical tree that produces delicious, juicy mangoes during summer. Its dense green canopy offers shade, while its sweet fruits are rich in vitamins and minerals.",
-//     "category": "Fruit Tree",
-//     "price": 500
-//   }
-// }
 // aita theke modal yar data load hoi
 const loadNameDisplay = (id) => {
   console.log(id.name);
@@ -220,10 +231,8 @@ const loadNameDisplay = (id) => {
   document.getElementById("my_modal_5").showModal();
 };
 
-//
-
+// ai khan theke button gula activr and remove hoi
 const buttons = document.querySelectorAll(".catagory-btn");
-
 buttons.forEach((btn) => {
   btn.addEventListener("click", () => {
     btn.classList.remove("bg-white", "text-green-600", "border");

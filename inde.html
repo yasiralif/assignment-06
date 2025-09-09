@@ -77,47 +77,34 @@
       <div><img src="./assets/hero-leaf2.png" alt="" srcset="" /></div>
     </div>
   </section>
-
-
   <div>
     <h2 class="text-center font-semibold text-2xl my-4">Choose Your Trees</h2>
   </div>
+
 
   <!-- this is add to cart section -->
   <section class="flex flex-col md:grid md:grid-cols-5 gap-4 mt-5">
 
     <!-- this is catagory section -->
-    <div class="catagory bg-[#F0FDF4]">
+    <div class="catagory bg-[#F0FDF4]" id="">
       <h2 class="font-bold text-2xl">Categories</h2>
-
-      
-
-
       <div id="category-list">
         <button class="w-full btn text-left px-4 py-2 mt-2 text-xl mx-1    rounded-lg">
-        All Trees
-      </button>
-
-
-
+          All Trees
+        </button>
       </div>
 
-
-
-
-
-
-
     </div>
+    
+  <section id="spiner" class="py-4 mx-auto grid-cols-2 md:grid-cols-3 md:col-span-3  justify-center items-center hidden"><span class="loading loading-dots loading-xl"></span></section>
 
     <!-- this is card card section -->
     <div class="card grid grid-cols-2 md:grid-cols-3 md:col-span-3 gap-2   " id="card">
+      
+  
+  </div>
 
     </div>
-
-
-
-
 
     </div>
 
@@ -238,27 +225,29 @@
     </section>
 
   </section>
+
+
   <!-- Open the modal using ID.showModal() method -->
 
-<dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
-  <div class="modal-box">
-    <h3 class="text-lg font-bold" id="h3"></h3>
-    <div id="img">
-      
+  <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+    <div class="modal-box">
+      <h3 class="text-lg font-bold" id="h3"></h3>
+      <div id="img">
+
+      </div>
+      <p class="py-4" id="p">Press ESC key or click the button below to close</p>
+      <p><span class="font-bold">Price :</span> <span id="price"></span></p>
+      <p class="mt-4 px-3 w-[100px] py-1 rounded-full bg-green-100 text-green-700 text-sm font-medium"> <span
+          id="catagoryShow"></span></p>
+
+      <div class="modal-action">
+        <form method="dialog">
+          <!-- if there is a button in form, it will close the modal -->
+          <button class="btn">Close</button>
+        </form>
+      </div>
     </div>
-    <p class="py-4" id="p">Press ESC key or click the button below to close</p>
-    <p ><span class="font-bold">Price :</span> <span id="price"></span></p>
-    <p  class="mt-4 px-3 w-[100px] py-1 rounded-full bg-green-100 text-green-700 text-sm font-medium"
-            > <span id="catagoryShow"></span></p>
-  
-    <div class="modal-action">
-      <form method="dialog">
-        <!-- if there is a button in form, it will close the modal -->
-        <button class="btn">Close</button>
-      </form>
-    </div>
-  </div>
-</dialog>
+  </dialog>
 
   <!-- Footer -->
   <footer class="bg-green-900 text-center text-white py-4 text-sm">
