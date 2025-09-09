@@ -36,8 +36,8 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
             </svg>
           </div>
-          <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-            <a href="">About</a>
+          <ul tabindex="0" class=" menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+            <a href="" class=" border-blue-600 hover:border-b-2 hover:border-blue-600">About</a>
             <a href="">Gellary</a>
             <a href="">Plant tree</a>
           </ul>
@@ -238,6 +238,27 @@
     </section>
 
   </section>
+  <!-- Open the modal using ID.showModal() method -->
+
+<dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+  <div class="modal-box">
+    <h3 class="text-lg font-bold" id="h3"></h3>
+    <div id="img">
+      
+    </div>
+    <p class="py-4" id="p">Press ESC key or click the button below to close</p>
+    <p ><span class="font-bold">Price :</span> <span id="price"></span></p>
+    <p  class="mt-4 px-3 w-[100px] py-1 rounded-full bg-green-100 text-green-700 text-sm font-medium"
+            > <span id="catagoryShow"></span></p>
+  
+    <div class="modal-action">
+      <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+        <button class="btn">Close</button>
+      </form>
+    </div>
+  </div>
+</dialog>
 
   <!-- Footer -->
   <footer class="bg-green-900 text-center text-white py-4 text-sm">

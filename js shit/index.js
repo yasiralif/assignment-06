@@ -40,12 +40,16 @@ const treesDisplay = (alif) => {
         >
           <!-- image  -->
           <div class="w-full h-48 sm:h-56 bg-gray-200 rounded-2xl mb-5">
-             <img src="${aliff.image}" class='w-full h-48 sm:h-56 rounded-2xl ' alt="" srcset="">
+             <img src="${
+               aliff.image
+             }" class='w-full h-48 sm:h-56 rounded-2xl ' alt="" srcset="">
           
           </div>
 
           <!-- title -->
-          <h2 class="text-xl font-semibold text-gray-900">${aliff.name}</h2>
+          <h2 class="text-xl font-semibold text-gray-900" onclick="loadNameModle(${
+            aliff.id
+          })" >${aliff.name}</h2>
 
           <!-- description -->
           <p class="mt-2 text-gray-600 text-sm leading-relaxed min-h-[115px] ">
@@ -65,8 +69,8 @@ const treesDisplay = (alif) => {
           <!-- button -->
           <button
             class="mt-5 w-full rounded-2xl bg-green-600 text-white font-semibold cursor-pointer py-3 shadow-sm hover:bg-green-700 focus:ring-green-500"  onclick='cartCall(${JSON.stringify(
-      aliff
-    )})'
+              aliff
+            )})'
           >
             Add to Cart
           </button>
@@ -84,7 +88,7 @@ const idCall = (id) => {
     .then((res) => res.json())
     .then((data) => lif(data.plants));
 };
-// aita diye card gula dekha jai add to cart ya 
+// aita diye card gula dekha jai add to cart ya
 const lif = (d) => {
   const cardContainer = document.getElementById("card");
   cardContainer.innerHTML = "";
@@ -96,13 +100,16 @@ const lif = (d) => {
         >
           <!-- image  -->
           <div class="w-full h-48 sm:h-56 bg-gray-200 rounded-2xl mb-5">
-             <img src="${aaa.image
-      }" class='w-full h-48 sm:h-56 rounded-2xl ' alt="" srcset="">
+             <img src="${
+               aaa.image
+             }" class='w-full h-48 sm:h-56 rounded-2xl ' alt="" srcset="">
           
           </div>
 
           <!-- title -->
-          <h2 class="text-xl font-semibold text-gray-900">${aaa.name}</h2>
+          <h2 class="text-xl font-semibold text-gray-900" onclick="loadNameModle(${
+            aaa.id
+          })">${aaa.name}</h2>
 
           <!-- description -->
           <p class="mt-2 text-gray-600 text-sm leading-relaxed min-h-[115px] ">
@@ -122,8 +129,8 @@ const lif = (d) => {
           <!-- button -->
           <button
             class="mt-5 w-full rounded-2xl bg-green-600 text-white font-semibold cursor-pointer py-3 shadow-sm hover:bg-green-700 focus:ring-green-500"  onclick='cartCall(${JSON.stringify(
-        aaa
-      )})'
+              aaa
+            )})'
           >
             Add to Cart
           </button>
@@ -147,7 +154,7 @@ const cartCall = (data) => {
   neDiv.innerHTML = `
     <div class="bg-green-50 rounded-xl p-4 flex justify-between items-center mt-3">
       <div>
-        <p class="font-semibold text-gray-700">${data.name}</p>
+        <p class="font-semibold text-gray-700" >${data.name}</p>
         <p class="text-gray-500 text-sm">৳${data.price} × 1</p>
       </div>
       <button class="text-gray-400 hover:text-red-500">
@@ -160,23 +167,62 @@ const cartCall = (data) => {
 
   currentTotal += data.price;
   totalElement.innerText = currentTotal;
+  const buttons = neDiv.querySelectorAll("button");
+  // console.log(buttons);
 
-  const removeBtn = neDiv.querySelector("button");
-  removeBtn.addEventListener("click", () => {
-    currentTotal -= data.price;
-    totalElement.innerText = currentTotal;
-    neDiv.remove();
+  buttons.forEach((b) => {
+    b.addEventListener("click", () => {
+      const Negtotal = parseInt(totalElement.innerText) - data.price;
+      totalElement.innerText = Negtotal;
+      // console.log(Negtotal);
+      neDiv.remove();
+    });
+    // console.log(totalElement.innerText);
   });
 };
+// aita theke modal ta id nei
+const loadNameModle = (id) => {
+  const url = `https://openapi.programming-hero.com/api/plant/${id}`;
+  fetch(url)
+    .then((res) => res.json())
+    .then((data) => loadNameDisplay(data.plants));
+};
 
+// {
+//   "status": true,
+//   "message": "successfully fetched plant data",
+//   "plants": {
+//     "id": 1,
+//     "image": "https://i.ibb.co.com/cSQdg7tf/mango-min.jpg",
+//     "name": "Mango Tree",
+//     "description": "A fast-growing tropical tree that produces delicious, juicy mangoes during summer. Its dense green canopy offers shade, while its sweet fruits are rich in vitamins and minerals.",
+//     "category": "Fruit Tree",
+//     "price": 500
+//   }
+// }
+// aita theke modal yar data load hoi
+const loadNameDisplay = (id) => {
+  console.log(id.name);
+  const h3 = document.getElementById("h3");
+  const img = document.getElementById("img");
+  img.innerHTML = "";
+  const newImg = document.createElement("div");
+  newImg.innerHTML = `<div class="w-full h-48 sm:h-56 bg-gray-200 rounded-2xl mb-5">
+             <img src="${id.image}" class='w-full h-48 sm:h-56 rounded-2xl ' alt="" srcset=""></img>`;
+  img.append(newImg);
+  const p = document.getElementById("p");
+  const price = document.getElementById("price");
+  const catagoryShow = document.getElementById("catagoryShow");
+  catagoryShow.innerText=`${id.category}`
+  price.innerText = `${id.price}`;
+  p.innerText = `${id.description}`;
+  h3.innerText = `${id.name}`;
+  document.getElementById("my_modal_5").showModal();
+};
 
 //
 
 const buttons = document.querySelectorAll(".catagory-btn");
-  buttons.forEach(b => {
-        b.classList.remove("bg-green-600", "text-white");
-        b.classList.add("bg-white", "text-green-600", "border");
-      });
 
 buttons.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -184,4 +230,3 @@ buttons.forEach((btn) => {
     btn.classList.add("bg-green-600", "text-white");
   });
 });
-
